@@ -109,7 +109,7 @@ const btn=(g,s)=>'<button class="chip" data-g="'+esc(g)+'" data-s="'+esc(s)+'">'
 const sets=(g,m)=>'<div class="chips">'+m.sort((x,y)=>x.localeCompare(y)).map(s=>btn(g,s)).join("")+'</div>';
 function render(){
   const t=norm(q.value.trim());
-  chips.hidden=back.hidden=!t&&!sel&&!gsel;
+  const act=!!(t||sel||gsel);chips.hidden=act;back.hidden=!act;
   if(sel){out.innerHTML='<h2>'+esc(sel[0])+' › '+esc(sel[1])+'</h2>'+rows(D[sel[0]][sel[1]]);return}
   if(!t&&!gsel){out.innerHTML="";return}
   let h="",gb="";const nm=gsel?0:games.filter(g=>norm(g).includes(t)).length;
